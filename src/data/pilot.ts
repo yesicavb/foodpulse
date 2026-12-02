@@ -9,7 +9,7 @@ import type { CategoryId, FreshProduct, IconKey } from "@/lib/types";
 /** max units of 100 g per product (= 5 kg) */
 export const MAX_WEIGHT_UNITS = 50;
 
-type Item = [id: string, name: string, desc: string, category: CategoryId, price: number, icon: IconKey, perPiece?: boolean];
+type Item = [id: string, name: string, desc: string, category: CategoryId, price: number, icon: IconKey, perPiece?: boolean, perPortion?: boolean];
 
 const CATALOGS: Record<string, Item[]> = {
   // Prodotti tipici del sud · San Lazzaro di Savena
@@ -49,6 +49,19 @@ const CATALOGS: Record<string, Item[]> = {
   ],
   // Benvenuti al Sud · Bologna (prices read from the shop's own labels, 27 Nov 2026; "all'etto" x 10 = per kg)
   "benvenuti-sud": [
+    // Prepared dishes (piece or portion; partner prices)
+    ["pt-bs-pizza-pomodoro","Pizza al pomodoro","Pizza al pomodoro","gastronomia",2,"soup",true],
+    ["pt-bs-arancina-ragu","Arancina al ragù, piselli e mozzarella","Ragù, piselli e mozzarella","gastronomia",2.5,"soup",true],
+    ["pt-bs-arancina-cotto","Arancina al prosciutto cotto e mozzarella","Prosciutto cotto e mozzarella","gastronomia",2.5,"soup",true],
+    ["pt-bs-pollo-forno","Pollo al forno","Pollo al forno","gastronomia",8,"soup",true],
+    ["pt-bs-rollo-wurstel","Rollò al würstel","Rollò al würstel","gastronomia",2,"soup",true],
+    ["pt-bs-penne-ragu","Penne al ragù e piselli","Penne al ragù e piselli","gastronomia",4.5,"soup",true,true],
+    ["pt-bs-parmigiana","Parmigiana di melanzane","Parmigiana di melanzane","gastronomia",4.5,"soup",true,true],
+    ["pt-bs-pasta-funghi","Pasta con funghi e besciamella","Funghi e besciamella","gastronomia",4.5,"soup",true,true],
+    ["pt-bs-caponata","Caponata di melanzane","Melanzane, sedano, olive e passata","gastronomia",4,"soup",true,true],
+    ["pt-bs-crocchette","Crocchette di patate e mozzarella","Patate e mozzarella","gastronomia",2,"soup",true],
+    ["pt-bs-alette-paprika","Alette di pollo alla paprika dolce","Paprika dolce","gastronomia",5,"soup",true,true],
+    ["pt-bs-pasta-fritta","Pasta fritta Napoli","Pasta fritta Napoli","gastronomia",2,"soup",true],
     // salumi (deli counter)
     ["pt-bs-spianata", "Spianata", "Salume piccante", "gastronomia", 18.90, "beef"],
     ["pt-bs-mortadella", "Mortadella", "Salume", "gastronomia", 14.90, "beef"],
@@ -154,12 +167,12 @@ export const shopItemsOf = (catalog?: string) => PILOT_SHOP_ITEMS.filter((i) => 
 
 
 export const PILOT_PRODUCTS: FreshProduct[] = Object.entries(CATALOGS).flatMap(([catalog, items]) =>
-  items.map(([id, name, desc, category, price, icon, perPiece]) => ({
+  items.map(([id, name, desc, category, price, icon, perPiece, perPortion]) => ({
     id,
     name,
     desc,
     category,
-    unit: perPiece ? "pezzo" : "100 g",
+    unit: perPortion ? "porzione" : perPiece ? "pezzo" : "100 g",
     basePrice: perPiece ? price : Math.round(price * 10) / 100,
     weightKg: perPiece ? 0 : 0.1, // piece weights not supplied; exclude from weight-based estimates
     tags: [],

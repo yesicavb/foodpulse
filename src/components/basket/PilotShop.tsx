@@ -93,7 +93,7 @@ function PilotProduct({ product: p }: { product: FreshProduct }) {
           <h3 className="mt-1 text-[15.5px] font-bold leading-tight text-ink-900">{p.name}</h3>
           <p className="text-[12.5px] text-ink-500">{p.desc}</p>
           <p className="mt-1 text-[13px] tabular-nums text-ink-700">
-            <strong className="text-ink-900">{byWeight ? `${money(pi.final * 10)}/kg` : `${money(pi.final)} al pezzo`}</strong>
+            <strong className="text-ink-900">{byWeight ? `${money(pi.final * 10)}/kg` : `${money(pi.final)} ${p.unit === "porzione" ? "a porzione" : "al pezzo"}`}</strong>
             {pi.pct > 0 && <span className="ml-1.5 text-ink-400 line-through">{byWeight ? `${money(pi.price * 10)}/kg` : money(pi.price)}</span>}
           </p>
         </div>
