@@ -12,6 +12,19 @@ export interface Photo {
 }
 
 export const PHOTOS: Record<string, Photo> = {
+  // Benvenuti al Sud: generated images for prepared dishes
+  "pt-bs-alette-paprika": { src: "local:pt-bs-alette-paprika.jpg", by: "FoodPulse", page: "" },
+  "pt-bs-arancina-cotto": { src: "local:pt-bs-arancina-cotto.jpg", by: "FoodPulse", page: "" },
+  "pt-bs-arancina-ragu": { src: "local:pt-bs-arancina-ragu.jpg", by: "FoodPulse", page: "" },
+  "pt-bs-caponata": { src: "local:pt-bs-caponata.jpg", by: "FoodPulse", page: "" },
+  "pt-bs-crocchette": { src: "local:pt-bs-crocchette.jpg", by: "FoodPulse", page: "" },
+  "pt-bs-parmigiana": { src: "local:pt-bs-parmigiana.jpg", by: "FoodPulse", page: "" },
+  "pt-bs-pasta-fritta": { src: "local:pt-bs-pasta-fritta.jpg", by: "FoodPulse", page: "" },
+  "pt-bs-pasta-funghi": { src: "local:pt-bs-pasta-funghi.jpg", by: "FoodPulse", page: "" },
+  "pt-bs-penne-ragu": { src: "local:pt-bs-penne-ragu.jpg", by: "FoodPulse", page: "" },
+  "pt-bs-pizza-pomodoro": { src: "local:pt-bs-pizza-pomodoro.jpg", by: "FoodPulse", page: "" },
+  "pt-bs-pollo-forno": { src: "local:pt-bs-pollo-forno.jpg", by: "FoodPulse", page: "" },
+  "pt-bs-rollo-wurstel": { src: "local:pt-bs-rollo-wurstel.jpg", by: "FoodPulse", page: "" },
   // Benvenuti al Sud: product photos sent by the team (27 Nov 2026)
   "pt-bs-agnello": { src: "local:pt-bs-agnello.jpg", by: "FoodPulse", page: "" },
   "pt-bs-antipasto": { src: "local:pt-bs-antipasto.jpg", by: "FoodPulse", page: "" },
