@@ -1,11 +1,12 @@
 "use client";
 
-import { ArrowRight, Check, Info, ListPlus, ShoppingCart, Sparkles, Store as StoreIcon } from "lucide-react";
+import { ArrowRight, Check, Info, ListPlus, ShoppingCart, Store as StoreIcon } from "lucide-react";
 import { useState } from "react";
 import { QtyStepper } from "@/components/ui/Controls";
 import { ProductArt } from "@/components/ui/FoodArt";
 import { MAX_WEIGHT_UNITS, kgLabel, shopItemsOf, type ShopItem } from "@/data/pilot";
 import { money } from "@/lib/format";
+import { pilotReorder } from "@/lib/pilotReorder";
 import { availableFresh, priceInfo } from "@/lib/pricing";
 import type { CategoryId, FreshProduct } from "@/lib/types";
 import { CATEGORIES } from "@/data/config";
@@ -13,10 +14,12 @@ import { useApp } from "@/store/AppStore";
 
 /** PILOT: the partner shop's own catalogue, sold by weight in steps of 100 g */
 export function PilotShop() {
-  const { data, store, setTab } = useApp();
+  const { data, store, setTab, setCartQty, notify } = useApp();
   if (!data || !store) return null;
   const products = availableFresh(store);
   const inStore = shopItemsOf(store.catalog);
+  const repeat = pilotReorder(data.orders, store.id, products, data.profile);
+  const missing = repeat.filter(({ product }) => !data.cart.some(l => l.productId === product.id && l.qty > 0));
   // one heading per department, in the shop's own order (only when there is more than one)
   const groups: [CategoryId, FreshProduct[]][] = [];
   for (const p of products) {
@@ -26,13 +29,28 @@ export function PilotShop() {
   }
   return (
     <section aria-labelledby="pilot-title" className="space-y-3">
+      {repeat.length > 0 && (
+        <div className="card space-y-3 border-brand-200 p-4">
+          <h2 className="text-[20px] font-bold text-ink-900">Ordina di nuovo</h2>
+          <ul className="divide-y divide-ink-100">
+            {repeat.map(({ product, qty }) => (
+              <li key={product.id} className="flex items-center gap-3 py-2">
+                <ProductArt id={product.id} size={44} label={product.name} />
+                <span className="min-w-0 flex-1 text-[14px] font-semibold">{product.name}</span>
+                <span className="text-[13px] text-ink-600">{product.byWeight === false ? product.unit : kgLabel(qty)}</span>
+              </li>
+            ))}
+          </ul>
+          <button type="button" className="btn-primary h-11 w-full" disabled={!missing.length} onClick={() => {
+            for (const { product, qty } of missing) setCartQty(product.id, qty);
+            notify("Prodotti aggiunti al carrello");
+          }}><ShoppingCart size={17} /> {missing.length ? "Aggiungi tutti al carrello" : "Tutti nel carrello"}</button>
+        </div>
+      )}
       <div>
         <p className="eyebrow">{store.name}</p>
-        <h2 id="pilot-title" className="text-[20px] font-bold leading-tight text-ink-900">Prenota i prodotti del negozio</h2>
+        <h2 id="pilot-title" className="text-[20px] font-bold leading-tight text-ink-900">Aggiungi altri freschi</h2>
         <p className="mt-1 text-[13.5px] leading-snug text-ink-600">Scegli la quantità e ritira quando vuoi.</p>
-        <p className="mt-2 flex items-center gap-1.5 rounded-xl bg-orange-50 px-3 py-2 text-[12.5px] font-semibold text-orange-800">
-          <Sparkles size={14} className="shrink-0" aria-hidden="true" /> Sconti per chi prenota in anticipo: prossimamente
-        </p>
       </div>
       {products.length === 0 ? (
         <p className="card p-5 text-center text-[14px] text-ink-500">Il catalogo di questo negozio arriva a breve.</p>
