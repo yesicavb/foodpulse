@@ -4,6 +4,11 @@
  * A text that is missing here simply stays in Italian, so the app never breaks.
  */
 export const EN: Record<string, string> = {
+  "Ordina di nuovo": "Order again",
+  "Aggiungi tutti al carrello": "Add all to cart",
+  "Tutti nel carrello": "All in your cart",
+  "Prodotti aggiunti al carrello": "Products added to cart",
+
   "Pizza al pomodoro": "Tomato pizza",
   "Arancina al ragù, piselli e mozzarella": "Arancina with meat ragù, peas and mozzarella",
   "Arancina al prosciutto cotto e mozzarella": "Arancina with cooked ham and mozzarella",
