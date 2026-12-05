@@ -17,5 +17,14 @@ assert.deepEqual(ids(pilotReorder(orders,"s",products,{...profile,health:{allerg
 assert.deepEqual(ids(pilotReorder(orders,"s",products,{...profile,disliked:"olive"})),["b","c","d","e"]);
 assert.deepEqual(ids(pilotReorder(orders,"s",products.filter(p=>p.id==="c"),profile)),["c"]);
 assert.equal(pilotReorder(orders,"s",products,profile)[2].qty,1);
-assert.equal(pilotReorder(orders,"s",products,profile)[0].qty,3);
+assert.equal(pilotReorder(orders,"s",products,profile)[0].qty,1);
 console.log("Pilot reorder tests passed");
+
+const dated = (createdAt,storeId,status,lines) => ({createdAt,storeId,status,lines});
+const recent = [dated("2026-11-01","s","completato",[{productId:"a",qty:3}]),dated("2026-11-03","s","completato",[{productId:"a",qty:7}]),dated("2026-11-04","s","annullato",[{productId:"a",qty:9}]),dated("2026-11-05","other","completato",[{productId:"a",qty:10}])];
+assert.equal(pilotReorder(recent,"s",products,profile)[0].qty,7);
+const vegetarianProducts=[p("mozz","Mozzarella","latticini"),p("tort","Tortelloni","gastronomia"),products[1],products[2]];
+const vegetarianOrders=[order("s","completato",vegetarianProducts.map(x=>x.id))];
+assert.deepEqual(ids(pilotReorder(vegetarianOrders,"s",vegetarianProducts,{...profile,diet:"vegetariana"})),["mozz","tort"]);
+assert.deepEqual(ids(pilotReorder([], "s", vegetarianProducts, profile)),[]);
+console.log("Latest quantity and vegetarian regression tests passed");

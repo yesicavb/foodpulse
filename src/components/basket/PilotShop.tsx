@@ -37,7 +37,7 @@ export function PilotShop() {
               <li key={product.id} className="flex items-center gap-3 py-2">
                 <ProductArt id={product.id} size={44} label={product.name} />
                 <span className="min-w-0 flex-1 text-[14px] font-semibold">{product.name}</span>
-                <span className="text-[13px] text-ink-600">{product.byWeight === false ? product.unit : kgLabel(qty)}</span>
+                <span className="text-[13px] text-ink-600">{product.byWeight === false ? `${qty} ${product.unit === "porzione" ? (qty === 1 ? "porzione" : "porzioni") : "pz"}` : kgLabel(qty)}</span>
               </li>
             ))}
           </ul>
@@ -49,7 +49,7 @@ export function PilotShop() {
       )}
       <div>
         <p className="eyebrow">{store.name}</p>
-        <h2 id="pilot-title" className="text-[20px] font-bold leading-tight text-ink-900">Aggiungi altri freschi</h2>
+        <h2 id="pilot-title" className="text-[20px] font-bold leading-tight text-ink-900">{repeat.length ? "Aggiungi altri freschi" : "Prenota i prodotti del negozio"}</h2>
         <p className="mt-1 text-[13.5px] leading-snug text-ink-600">Scegli la quantità e ritira quando vuoi.</p>
       </div>
       {products.length === 0 ? (
