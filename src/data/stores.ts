@@ -187,8 +187,11 @@ function buildStore([id, city, chain, label, address, distanceKm]: Row): Store {
 
 export const STORES: Store[] = REAL_STORES.map(buildStore).map((s) =>
   // the test store is part of the pilot: own test catalogue, real prices
-  s.id === TEST_STORE_ID ? { ...s, name: "Il tuo negozio", address: "Negozio dimostrativo", city: "San Lazzaro Di Savena", catalog: "prova", closedDays: closedDaysOf(SHOP_HOURS.prova), slotsByDay: SHOP_HOURS.prova.slots, priceIndex: 1, categoryPromos: {}, unavailable: [], stockFactor: 1 } : s
+  s.id === TEST_STORE_ID ? { ...s, name: "Il tuo negozio", address: "Negozio dimostrativo", city: "San Lazzaro di Savena", hours: SHOP_HOURS.prova.hours, catalog: "prova", closedDays: closedDaysOf(SHOP_HOURS.prova), slotsByDay: SHOP_HOURS.prova.slots, priceIndex: 1, categoryPromos: {}, unavailable: [], stockFactor: 1 } : s
 );
+
+// the test store sits in San Lazzaro with the partner shops: make sure that town is in the list
+if (!CITIES.includes("San Lazzaro di Savena")) CITIES.splice(Math.max(0, CITIES.indexOf("Negozio di prova")), 0, "San Lazzaro di Savena");
 
 /** Partner shops registered in the app with a free store code (loaded from Supabase at start-up) */
 export function addPartnerStores(rows: { id: string; name: string; address: string; city: string; catalog?: string | null }[]) {

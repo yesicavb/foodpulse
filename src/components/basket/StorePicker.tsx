@@ -59,6 +59,10 @@ export function ServiceBadges({ store }: { store: Store }) {
 }
 
 const TEAM_KEY = "foodpulse-team";
+/** remember ?team as soon as the page opens, so it survives the Google sign-in (which reloads the page without it) */
+try {
+  if (typeof window !== "undefined" && new URLSearchParams(window.location.search).has("team")) localStorage.setItem(TEAM_KEY, "1");
+} catch {}
 /** true on the team's own devices (opened once with ?team in the address) */
 function isTeamDevice() {
   try {
