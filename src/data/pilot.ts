@@ -109,9 +109,9 @@ const CATALOGS: Record<string, Item[]> = {
   ],
   // FoodPulse test store: a few products to try the pilot without disturbing the real shops
   prova: [
-    ["pt-prova-mozzarella", "Mozzarella di bufala (prova)", "Prodotto di prova", "latticini", 16, "salad"],
-    ["pt-prova-tortelloni", "Tortelloni (prova)", "Prodotto di prova", "gastronomia", 28, "soup"],
-    ["pt-prova-tagliatelle", "Tagliatelle (prova)", "Prodotto di prova", "gastronomia", 23, "soup"],
+    ["pt-prova-mozzarella", "Mozzarella di bufala", "Fresca, del giorno", "latticini", 16, "salad"],
+    ["pt-prova-tortelloni", "Tortelloni", "Pasta fresca ripiena", "gastronomia", 28, "soup"],
+    ["pt-prova-tagliatelle", "Tagliatelle", "Pasta fresca all'uovo", "gastronomia", 23, "soup"],
   ],
 };
 
@@ -158,7 +158,7 @@ const SHOP_ROWS: Record<string, ShopRow[]> = {
     ["pt-bs-panatura-pistacchiosa", "Panatura pistacchiosa 180 g", "Lana Spezie", 2.00, "pacco"],
     ["pt-bs-panatura-american", "Panatura American taste", "Lana Spezie", 4.00, "pacco"],
   ],
-  prova: [["pt-prova-biscotti", "Biscotti (prova)", "Prodotto di prova", 25, "kg"]],
+  prova: [["pt-prova-biscotti", "Biscotti", "Dolci della casa", 25, "kg"]],
 };
 export const PILOT_SHOP_ITEMS: ShopItem[] = Object.entries(SHOP_ROWS).flatMap(([catalog, rows]) =>
   rows.map(([id, name, desc, price, unit]) => ({ id, name, desc, catalog, price, unit }))

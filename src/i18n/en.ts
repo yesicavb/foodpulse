@@ -803,6 +803,8 @@ export const EN: Record<string, string> = {
   "In quale negozio vuoi fare la spesa?": "Which shop do you want to shop at?",
   "Scegli il tuo negozio": "Choose your shop",
   "Solo per i test del team": "For team tests only",
+  "Il tuo negozio": "Your local shop",
+  "Negozio dimostrativo": "Demo shop",
   "Fresca, del giorno": "Fresh, made today",
   "Olive del sud": "Olives from southern Italy",
   "Scamorza fresca": "Fresh scamorza cheese",
